@@ -1,0 +1,61 @@
+@model SGA.Models.Estudiante
+@{
+    ViewData["Title"] = "Registrar Estudiante";
+}
+
+<div class="card" style="max-width:700px">
+    <form asp-action="Crear" method="post">
+        <div asp-validation-summary="ModelOnly" class="alert alert-error" style="@(ViewContext.ModelState.ErrorCount>0?"":"display:none")"></div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="Nombre">Nombre</label>
+                <input asp-for="Nombre" placeholder="Ej: Soledad" />
+                <span asp-validation-for="Nombre" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Apellido">Apellido</label>
+                <input asp-for="Apellido" placeholder="Ej: Peralta Villegas" />
+                <span asp-validation-for="Apellido" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Cedula">Cédula de identidad</label>
+                <input asp-for="Cedula" placeholder="Ej: 12345678" />
+                <span asp-validation-for="Cedula" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaNacimiento">Fecha de nacimiento</label>
+                <input asp-for="FechaNacimiento" type="date" />
+                <span asp-validation-for="FechaNacimiento" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Correo">Correo electrónico</label>
+                <input asp-for="Correo" type="email" placeholder="correo@ejemplo.com" />
+                <span asp-validation-for="Correo" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Telefono">Teléfono</label>
+                <input asp-for="Telefono" placeholder="Ej: 70000000" />
+            </div>
+            <div class="form-group full">
+                <label asp-for="Carrera">Carrera</label>
+
+                <select asp-for="Carrera" class="form-control">
+                    <option value="">-- Seleccione una carrera --</option>
+                    <option value="Ingeniería de Sistemas">Ingeniería de Sistemas</option>
+                    <option value="Ingeniería de Redes y Telecomunicaciones">Ingeniería de Redes y Telecomunicaciones</option>
+                    <option value="Ingeniería Industrial">Ingeniería Industrial</option>
+                    <option value="Ingeniería Civil">Ingeniería Civil</option>
+                    <option value="Ingeniería Comercial">Ingeniería Comercial</option>
+                </select>
+
+                <span asp-validation-for="Carrera" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:24px">
+            <button type="submit" class="btn btn-primary">Registrar estudiante</button>
+            <a href="/Estudiantes" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>

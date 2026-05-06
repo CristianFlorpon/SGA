@@ -1,0 +1,87 @@
+@model SGA.Models.HistorialEstudianteViewModel
+@{
+    ViewData["Title"] = "Historial Académico";
+}
+
+<div style="display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:start">
+    <div class="card">
+        <div class="card-title">👤 Datos del estudiante</div>
+        @if (Model.Estudiante != null)
+        {
+            <div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
+                <div><span style="color:var(--gray-600)">Código:</span> <strong>@Model.Estudiante.CodigoEstudiante</strong></div>
+                <div><span style="color:var(--gray-600)">Nombre:</span> <strong>@Model.Estudiante.NombreCompleto</strong></div>
+                <div><span style="color:var(--gray-600)">Cédula:</span> @Model.Estudiante.Cedula</div>
+                <div><span style="color:var(--gray-600)">Carrera:</span> @Model.Estudiante.Carrera</div>
+                <div><span style="color:var(--gray-600)">Correo:</span> @Model.Estudiante.Correo</div>
+            </div>
+            <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--gray-100)">
+                <div style="font-size:12px;color:var(--gray-600);margin-bottom:4px">Promedio acumulado</div>
+                <div style="font-size:36px;font-weight:700;color:var(--navy);font-family:'DM Serif Display',serif">
+                    @Model.PromedioAcumulado.ToString("F2")
+                </div>
+                <span class="badge @(Model.PromedioAcumulado >= 5.1m ? "badge-success" : (Model.PromedioAcumulado == 0 ? "badge-info" : "badge-error"))">
+                    @(Model.PromedioAcumulado >= 5.1m ? "Aprobado" : (Model.PromedioAcumulado == 0 ? "Sin calificaciones" : "Reprobado"))
+                </span>
+            </div>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-title">📋 Materias cursadas</div>
+        @if (Model.Materias.Any())
+        {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Materia</th>
+                            <th>Período</th>
+                            <th>Parcial 1</th>
+                            <th>Parcial 2</th>
+                            <th>Final</th>
+                            <th>Promedio</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var m in Model.Materias)
+                        {
+                            <tr>
+                                <td><span class="badge badge-info">@m.CodigoMateria</span></td>
+                                <td><strong>@m.NombreMateria</strong></td>
+                                <td>@m.Periodo</td>
+                                <td class="nota-cell @(m.Parcial1.HasValue ? (m.Parcial1 >= 5.1m ? "nota-aprobado" : "nota-reprobado") : "nota-pendiente")">
+                                    @(m.Parcial1.HasValue ? m.Parcial1.Value.ToString("F1") : "—")
+                                </td>
+                                <td class="nota-cell @(m.Parcial2.HasValue ? (m.Parcial2 >= 5.1m ? "nota-aprobado" : "nota-reprobado") : "nota-pendiente")">
+                                    @(m.Parcial2.HasValue ? m.Parcial2.Value.ToString("F1") : "—")
+                                </td>
+                                <td class="nota-cell @(m.Final.HasValue ? (m.Final >= 5.1m ? "nota-aprobado" : "nota-reprobado") : "nota-pendiente")">
+                                    @(m.Final.HasValue ? m.Final.Value.ToString("F1") : "—")
+                                </td>
+                                <td class="nota-cell" style="font-size:16px">
+                                    @(m.Promedio.HasValue ? m.Promedio.Value.ToString("F2") : "—")
+                                </td>
+                                <td>
+                                    <span class="badge @(m.Estado == "Aprobado" ? "badge-success" : m.Estado == "Reprobado" ? "badge-error" : "badge-warn")">
+                                        @m.Estado
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p style="text-align:center;padding:32px;color:var(--gray-400)">El estudiante no tiene materias cursadas aún.</p>
+        }
+    </div>
+</div>
+
+<div class="btn-group" style="margin-top:12px">
+    <a href="/Estudiantes" class="btn btn-outline">← Volver a estudiantes</a>
+</div>

@@ -1,0 +1,48 @@
+@model SGA.Models.Estudiante
+@{
+    ViewData["Title"] = "Editar Estudiante";
+}
+
+<div class="card" style="max-width:700px">
+    <form asp-action="Editar" method="post">
+        <input asp-for="Id" type="hidden" />
+        <input asp-for="CodigoEstudiante" type="hidden" />
+        <input asp-for="Cedula" type="hidden" />
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="Nombre">Nombre</label>
+                <input asp-for="Nombre" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Apellido">Apellido</label>
+                <input asp-for="Apellido" />
+            </div>
+            <div class="form-group">
+                <label>Cédula (no editable)</label>
+                <input value="@Model.Cedula" disabled style="background:var(--gray-50);color:var(--gray-400)" />
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaNacimiento">Fecha de nacimiento</label>
+                <input asp-for="FechaNacimiento" type="date" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Correo">Correo</label>
+                <input asp-for="Correo" type="email" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Telefono">Teléfono</label>
+                <input asp-for="Telefono" />
+            </div>
+            <div class="form-group full">
+                <label asp-for="Carrera">Carrera</label>
+                <input asp-for="Carrera" />
+            </div>
+        </div>
+
+        <div class="btn-group" style="margin-top:24px">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a href="/Estudiantes" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>

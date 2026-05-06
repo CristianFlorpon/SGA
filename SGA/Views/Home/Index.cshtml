@@ -1,0 +1,70 @@
+@model SGA.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-value">@Model.TotalEstudiantes</div>
+        <div class="stat-label">Estudiantes activos</div>
+    </div>
+    <div class="stat-card" style="border-left-color:#3b82f6">
+        <div class="stat-icon">📚</div>
+        <div class="stat-value">@Model.TotalMaterias</div>
+        <div class="stat-label">Materias activas</div>
+    </div>
+    <div class="stat-card" style="border-left-color:#10b981">
+        <div class="stat-icon">📋</div>
+        <div class="stat-value">@Model.TotalInscripciones</div>
+        <div class="stat-label">Inscripciones en curso</div>
+    </div>
+    <div class="stat-card" style="border-left-color:#8b5cf6">
+        <div class="stat-icon">🧑‍🏫</div>
+        <div class="stat-value">@Model.TotalDocentes</div>
+        <div class="stat-label">Docentes</div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div class="card">
+        <div class="card-title">📅 Período académico activo</div>
+        <p style="font-size:18px;font-weight:600;color:var(--navy)">@Model.PeriodoActivo</p>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📊 Ocupación de materias</div>
+        @foreach (var m in Model.MateriasConCupo)
+        {
+            var pct = m.CupoMaximo > 0 ? (int)((double)m.Inscritos / m.CupoMaximo * 100) : 0;
+            <div style="margin-bottom:12px">
+                <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+                    <span>@m.Nombre</span>
+                    <span style="color:var(--gray-600)">@m.Inscritos / @m.CupoMaximo</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:@pct%"></div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="card" style="margin-top:4px">
+    <div class="card-title">🚀 Acceso rápido</div>
+    <div class="btn-group">
+        @if (ViewBag.UsuarioRol?.ToString() == "Administrador" || ViewBag.UsuarioRol?.ToString() == "Administrativo")
+        {
+            <a href="/Estudiantes/Crear" class="btn btn-primary">+ Nuevo estudiante</a>
+            <a href="/Inscripciones" class="btn btn-outline">Ver inscripciones</a>
+        }
+        @if (ViewBag.UsuarioRol?.ToString() == "Docente" || ViewBag.UsuarioRol?.ToString() == "Administrador")
+        {
+            <a href="/Calificaciones" class="btn btn-gold">Registrar notas</a>
+        }
+        @if (ViewBag.UsuarioRol?.ToString() == "Administrador")
+        {
+            <a href="/Admin/Usuarios" class="btn btn-outline">Gestionar usuarios</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,41 @@
+@model List<SGA.Models.Inscripcion>
+@{
+    ViewData["Title"] = "Gestión de Inscripciones";
+}
+
+<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div class="card-title" style="margin:0;border:0;padding:0">Total: @Model.Count inscripciones activas</div>
+    </div>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Estudiante</th>
+                    <th>Código</th>
+                    <th>Materia</th>
+                    <th>Período</th>
+                    <th>Fecha inscripción</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var i in Model)
+                {
+                    <tr>
+                        <td><strong>@i.Estudiante?.NombreCompleto</strong></td>
+                        <td><span class="badge badge-info">@i.Estudiante?.CodigoEstudiante</span></td>
+                        <td>@i.Materia?.Nombre<br><small style="color:var(--gray-400)">@i.Materia?.Codigo</small></td>
+                        <td>@i.Periodo?.Nombre</td>
+                        <td>@i.FechaInscripcion.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><span class="badge @(i.Activa ? "badge-success" : "badge-error")">@(i.Activa ? "Activa" : "Inactiva")</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <p style="text-align:center;padding:32px;color:var(--gray-400)">No hay inscripciones registradas.</p>
+        }
+    </div>
+</div>

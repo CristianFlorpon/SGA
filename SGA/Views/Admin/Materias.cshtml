@@ -1,0 +1,38 @@
+@model List<SGA.Models.Materia>
+@{
+    ViewData["Title"] = "Materias";
+}
+
+<div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+    <a href="/Admin/CrearMateria" class="btn btn-primary">+ Nueva materia</a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Créditos</th>
+                    <th>Cupo máx.</th>
+                    <th>Docente</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr>
+                        <td><span class="badge badge-info">@m.Codigo</span></td>
+                        <td><strong>@m.Nombre</strong></td>
+                        <td>@m.Creditos</td>
+                        <td>@m.CupoMaximo</td>
+                        <td>@(m.Docente?.NombreCompleto ?? "Sin asignar")</td>
+                        <td><span class="badge @(m.Activa ? "badge-success" : "badge-error")">@(m.Activa ? "Activa" : "Inactiva")</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

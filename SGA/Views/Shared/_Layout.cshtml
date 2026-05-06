@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — SGA · UPDS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="brand-icon">🎓</span>
+                <div>
+                    <div class="brand-name">SGA</div>
+                    <div class="brand-sub">Gestión Académica</div>
+                </div>
+            </div>
+
+            <div class="user-card">
+                <div class="user-avatar">@(ViewBag.UsuarioNombre?.ToString()?.Substring(0,1) ?? "U")</div>
+                <div class="user-info">
+                    <div class="user-name">@ViewBag.UsuarioNombre</div>
+                    <div class="user-role @ViewBag.UsuarioRol?.ToString()?.ToLower()">@ViewBag.UsuarioRol</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="/Home/Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "active" : "")">
+                    <span class="nav-icon">⊞</span> Dashboard
+                </a>
+
+                @if (ViewBag.UsuarioRol?.ToString() != "Estudiante")
+                {
+                    <a href="/Estudiantes/Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Estudiantes" ? "active" : "")">
+                        <span class="nav-icon">👥</span> Estudiantes
+                    </a>
+                }
+
+                @if (ViewBag.UsuarioRol?.ToString() == "Estudiante")
+                {
+                    <a href="/Estudiantes/MisNotas" class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "MisNotas" ? "active" : "")">
+                        <span class="nav-icon">📊</span> Mis Notas
+                    </a>
+                }
+
+                <a href="/Inscripciones/Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Inscripciones" ? "active" : "")">
+                    <span class="nav-icon">📋</span> Inscripciones
+                </a>
+
+                @if (ViewBag.UsuarioRol?.ToString() == "Docente" || ViewBag.UsuarioRol?.ToString() == "Administrador")
+                {
+                    <a href="/Calificaciones/Index" class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Calificaciones" ? "active" : "")">
+                        <span class="nav-icon">📝</span> Calificaciones
+                    </a>
+                }
+
+                @if (ViewBag.UsuarioRol?.ToString() == "Administrador")
+                {
+                    <div class="nav-section">Administración</div>
+                    <a href="/Admin/Usuarios" class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Usuarios" ? "active" : "")">
+                        <span class="nav-icon">🔑</span> Usuarios
+                    </a>
+                    <a href="/Admin/Materias" class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Materias" ? "active" : "")">
+                        <span class="nav-icon">📚</span> Materias
+                    </a>
+                    <a href="/Admin/Periodos" class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Periodos" ? "active" : "")">
+                        <span class="nav-icon">📅</span> Períodos
+                    </a>
+                    <a href="/Admin/Auditoria" class="nav-link">
+                        <span class="nav-icon">🔍</span> Auditoría
+                    </a>
+                }
+            </nav>
+
+            <a href="/Account/Logout" class="logout-btn">
+                <span>⎋</span> Cerrar sesión
+            </a>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">@ViewData["Title"]</h1>
+            </div>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">✓ @TempData["Success"]</div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-error">✕ @TempData["Error"]</div>
+            }
+
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+</body>
+</html>

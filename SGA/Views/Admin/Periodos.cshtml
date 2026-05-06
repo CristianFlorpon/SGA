@@ -1,0 +1,32 @@
+@model List<SGA.Models.PeriodoAcademico>
+@{
+    ViewData["Title"] = "Períodos Académicos";
+}
+<div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+    <a href="/Admin/CrearPeriodo" class="btn btn-primary">+ Nuevo período</a>
+</div>
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>Nombre</th><th>Inicio</th><th>Fin</th><th>Estado</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><strong>@p.Nombre</strong></td>
+                        <td>@p.FechaInicio.ToString("dd/MM/yyyy")</td>
+                        <td>@p.FechaFin.ToString("dd/MM/yyyy")</td>
+                        <td><span class="badge @(p.Activo ? "badge-success" : "badge-error")">@(p.Activo ? "Activo" : "Inactivo")</span></td>
+                        <td>
+                            <form method="post" action="/Admin/TogglePeriodo/@p.Id">
+                                <button type="submit" class="btn btn-outline btn-sm">@(p.Activo ? "Desactivar" : "Activar")</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

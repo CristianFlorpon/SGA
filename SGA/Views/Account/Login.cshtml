@@ -1,0 +1,54 @@
+@model SGA.Models.LoginViewModel
+@{
+    Layout = null;
+    ViewData["Title"] = "Iniciar Sesión";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SGA · Iniciar Sesión</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+<div class="login-page">
+    <div class="login-box">
+        <div class="login-logo">
+            <div class="icon">🎓</div>
+            <h1>SGA</h1>
+            <p>Sistema de Gestión Académica<br>Universidad Privada Domingo Savio</p>
+        </div>
+
+        <form asp-action="Login" method="post">
+            <div asp-validation-summary="ModelOnly" class="alert alert-error" style="display:@(ViewContext.ModelState.ErrorCount > 0 ? "block" : "none")"></div>
+
+            <div class="form-group" style="margin-bottom:16px">
+                <label asp-for="Correo">Correo electrónico</label>
+                <input asp-for="Correo" type="email" placeholder="usuario@sga.edu.bo" autocomplete="username" />
+                <span asp-validation-for="Correo" class="field-error"></span>
+            </div>
+
+            <div class="form-group" style="margin-bottom:24px">
+                <label asp-for="Password">Contraseña</label>
+                <input asp-for="Password" type="password" placeholder="••••••••" autocomplete="current-password" />
+                <span asp-validation-for="Password" class="field-error"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px">
+                Iniciar sesión
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <strong>Cuentas demo:</strong><br>
+            admin@sga.edu.bo · Admin123!<br>
+            docente@sga.edu.bo · Docente123!<br>
+            estudiante@sga.edu.bo · Estudiante123!
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+@model SGA.Models.PeriodoAcademico
+@{
+    ViewData["Title"] = "Nuevo Período Académico";
+}
+<div class="card" style="max-width:500px">
+    <form asp-action="CrearPeriodo" method="post">
+        <div class="form-grid">
+            <div class="form-group full">
+                <label asp-for="Nombre">Nombre del período</label>
+                <input asp-for="Nombre" placeholder="Ej: Primer Semestre 2026" />
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaInicio">Fecha de inicio</label>
+                <input asp-for="FechaInicio" type="date" />
+            </div>
+            <div class="form-group">
+                <label asp-for="FechaFin">Fecha de fin</label>
+                <input asp-for="FechaFin" type="date" />
+            </div>
+        </div>
+        <div class="btn-group" style="margin-top:20px">
+            <button type="submit" class="btn btn-primary">Crear período</button>
+            <a href="/Admin/Periodos" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>

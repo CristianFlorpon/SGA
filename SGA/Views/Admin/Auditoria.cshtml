@@ -1,0 +1,37 @@
+@model List<SGA.Models.AuditoriaCalificacion>
+@{
+    ViewData["Title"] = "Auditoría de Calificaciones";
+}
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Calificación ID</th>
+                    <th>Nota anterior</th>
+                    <th>Nota nueva</th>
+                    <th>Justificación</th>
+                    <th>Modificado por</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var a in Model)
+                {
+                    <tr>
+                        <td>@a.FechaModificacion.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>#@a.CalificacionId</td>
+                        <td class="nota-cell nota-reprobado">@a.NotaAnterior.ToString("F1")</td>
+                        <td class="nota-cell nota-aprobado">@a.NotaNueva.ToString("F1")</td>
+                        <td>@a.Justificacion</td>
+                        <td>@a.ModificadoPor</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <p style="text-align:center;padding:32px;color:var(--gray-400)">No hay modificaciones registradas.</p>
+        }
+    </div>
+</div>

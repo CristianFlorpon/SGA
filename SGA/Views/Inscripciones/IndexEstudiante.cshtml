@@ -1,0 +1,92 @@
+@model List<SGA.Models.Inscripcion>
+@{
+    ViewData["Title"] = "Mis Inscripciones";
+}
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+    <div class="card">
+        <div class="card-title">📋 Mis materias inscritas</div>
+        @if (Model.Any())
+        {
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Materia</th>
+                            <th>Período</th>
+                            <th style="text-align:center">P1</th>
+                            <th style="text-align:center">P2</th>
+                            <th style="text-align:center">Final</th>
+                            <th style="text-align:center">Promedio</th>
+                            <th style="text-align:center">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var i in Model)
+                        {
+                            var p1    = i.Calificaciones?.FirstOrDefault(c => c.PeriodoEvaluativo == "Parcial1")?.Nota;
+                            var p2    = i.Calificaciones?.FirstOrDefault(c => c.PeriodoEvaluativo == "Parcial2")?.Nota;
+                            var fin   = i.Calificaciones?.FirstOrDefault(c => c.PeriodoEvaluativo == "Final")?.Nota;
+
+                            decimal? prom = null;
+                            if (p1.HasValue && p2.HasValue && fin.HasValue)
+                                prom = Math.Round((p1.Value + p2.Value + fin.Value) / 3, 2);
+
+                            var estadoColor = prom.HasValue
+                                ? (prom >= 5.1m ? "color:#16a34a;font-weight:600" : "color:#dc2626;font-weight:600")
+                                : "color:var(--gray-400)";
+                            var estadoTexto = prom.HasValue
+                                ? (prom >= 5.1m ? "✅ Aprobado" : "❌ Reprobado")
+                                : "⏳ En curso";
+
+                            <tr>
+                                <td>
+                                    <strong>@i.Materia?.Nombre</strong><br>
+                                    <small style="color:var(--gray-400)">@i.Materia?.Codigo</small>
+                                </td>
+                                <td>@i.Periodo?.Nombre</td>
+                                <td style="text-align:center">@(p1.HasValue  ? p1.Value.ToString("0.##")  : "—")</td>
+                                <td style="text-align:center">@(p2.HasValue  ? p2.Value.ToString("0.##")  : "—")</td>
+                                <td style="text-align:center">@(fin.HasValue ? fin.Value.ToString("0.##") : "—")</td>
+                                <td style="text-align:center;font-weight:700;font-size:15px">
+                                    @(prom.HasValue ? prom.Value.ToString("0.##") : "—")
+                                </td>
+                                <td style="text-align:center;@estadoColor">@estadoTexto</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p style="text-align:center;padding:24px;color:var(--gray-400)">Aún no tienes materias inscritas.</p>
+        }
+    </div>
+
+    <div class="card">
+        <div class="card-title">➕ Inscribirse a una materia</div>
+        @if (ViewBag.MateriasDisponibles != null && ((List<SGA.Models.Materia>)ViewBag.MateriasDisponibles).Any())
+        {
+            foreach (var m in (List<SGA.Models.Materia>)ViewBag.MateriasDisponibles)
+            {
+                <div style="padding:12px;border:1px solid var(--gray-200);border-radius:8px;margin-bottom:10px">
+                    <div style="font-weight:600;color:var(--navy)">@m.Nombre</div>
+                    <div style="font-size:12px;color:var(--gray-600)">@m.Codigo · @m.Creditos créditos</div>
+                    <div style="margin-top:8px">
+                        <form method="post" action="/Inscripciones/Inscribir">
+                            <input type="hidden" name="estudianteId" value="@ViewBag.EstudianteId" />
+                            <input type="hidden" name="materiaId" value="@m.Id" />
+                            <input type="hidden" name="periodoId" value="@ViewBag.PeriodoActivoId" />
+                            <button type="submit" class="btn btn-gold btn-sm">Inscribirme</button>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <p style="color:var(--gray-400);font-size:14px">No hay materias disponibles con cupo en este período.</p>
+        }
+    </div>
+</div>

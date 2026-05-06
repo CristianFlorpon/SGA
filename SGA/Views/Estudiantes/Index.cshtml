@@ -1,0 +1,65 @@
+@model List<SGA.Models.Estudiante>
+@{
+    ViewData["Title"] = "Estudiantes";
+}
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+    @if (ViewBag.UsuarioRol?.ToString() == "Administrador" || ViewBag.UsuarioRol?.ToString() == "Administrativo")
+    {
+        <a href="/Estudiantes/Crear" class="btn btn-primary">+ Nuevo estudiante</a>
+    }
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre completo</th>
+                    <th>Cédula</th>
+                    <th>Carrera</th>
+                    <th>Correo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var e in Model)
+                {
+                    <tr>
+                        <td><span class="badge badge-info">@e.CodigoEstudiante</span></td>
+                        <td><strong>@e.NombreCompleto</strong></td>
+                        <td>@e.Cedula</td>
+                        <td>@e.Carrera</td>
+                        <td>@e.Correo</td>
+                        <td>
+                            <span class="badge @(e.Activo ? "badge-success" : "badge-error")">
+                                @(e.Activo ? "Activo" : "Inactivo")
+                            </span>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="/Estudiantes/Historial/@e.Id" class="btn btn-outline btn-sm">Historial</a>
+                                @if (ViewBag.UsuarioRol?.ToString() == "Administrador" || ViewBag.UsuarioRol?.ToString() == "Administrativo")
+                                {
+                                    <a href="/Estudiantes/Editar/@e.Id" class="btn btn-outline btn-sm">Editar</a>
+                                }
+                                @if (ViewBag.UsuarioRol?.ToString() == "Administrador")
+                                {
+                                    <form method="post" action="/Estudiantes/Eliminar/@e.Id" onsubmit="return confirm('¿Deshabilitar este estudiante?')">
+                                        <button type="submit" class="btn btn-danger btn-sm">Deshabilitar</button>
+                                    </form>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (!Model.Any())
+        {
+            <p style="text-align:center;padding:32px;color:var(--gray-400)">No hay estudiantes registrados.</p>
+        }
+    </div>
+</div>

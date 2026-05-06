@@ -1,0 +1,52 @@
+@model List<SGA.Models.Usuario>
+@{
+    ViewData["Title"] = "Gestión de Usuarios";
+}
+
+<div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+    <a href="/Admin/CrearUsuario" class="btn btn-primary">+ Nuevo usuario</a>
+</div>
+
+<div class="card">
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Creado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td><strong>@u.NombreCompleto</strong></td>
+                        <td>@u.Correo</td>
+                        <td><span class="badge badge-info">@u.Rol</span></td>
+                        <td>
+                            <span class="badge @(u.Activo ? "badge-success" : "badge-error")">
+                                @(u.Activo ? "Activo" : "Inactivo")
+                            </span>
+                            @if (u.BloqueoHasta.HasValue && u.BloqueoHasta > DateTime.Now)
+                            {
+                                <span class="badge badge-warn">Bloqueado</span>
+                            }
+                        </td>
+                        <td>@u.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <form method="post" action="/Admin/ToggleUsuario/@u.Id">
+                                <button type="submit" class="btn btn-outline btn-sm">
+                                    @(u.Activo ? "Deshabilitar" : "Habilitar")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

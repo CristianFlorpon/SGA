@@ -1,0 +1,88 @@
+@model List<SGA.Models.NotaEstudiante>
+@{
+    ViewData["Title"] = "Ingresar Calificaciones";
+}
+
+<div class="card" style="margin-bottom:16px">
+    <div style="display:flex;gap:20px;flex-wrap:wrap;font-size:14px">
+        <div><span style="color:var(--gray-600)">Materia:</span> <strong>@ViewBag.Materia</strong></div>
+        <div><span style="color:var(--gray-600)">Período:</span> <strong>@ViewBag.Periodo</strong></div>
+        <div><span style="color:var(--gray-600)">Evaluación:</span> <strong>@ViewBag.PeriodoEval</strong></div>
+        <div><span style="color:var(--gray-600)">Estudiantes:</span> <strong>@Model.Count</strong></div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card">
+        <p style="text-align:center;padding:24px;color:var(--gray-400)">No hay estudiantes inscritos en esta materia para el período seleccionado.</p>
+        <div style="text-align:center"><a href="/Calificaciones" class="btn btn-outline">Volver</a></div>
+    </div>
+}
+else
+{
+    <form method="post" action="/Calificaciones/GuardarNotas">
+        <input type="hidden" name="periodoEval" value="@ViewBag.PeriodoEval" />
+
+        <div class="card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Estudiante</th>
+                            <th>Nota actual</th>
+                            <th>Nueva nota (0–10)</th>
+                            <th>Justificación (si modifica)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @for (int i = 0; i < Model.Count; i++)
+                        {
+                            <input type="hidden" name="notas[@i].InscripcionId" value="@Model[i].InscripcionId" />
+                            <input type="hidden" name="notas[@i].EstudianteId" value="@Model[i].EstudianteId" />
+                            <input type="hidden" name="notas[@i].NombreEstudiante" value="@Model[i].NombreEstudiante" />
+                            <input type="hidden" name="notas[@i].NotaActual" value="@Model[i].NotaActual" />
+                            <tr>
+                                <td>@(i + 1)</td>
+                                <td><strong>@Model[i].NombreEstudiante</strong></td>
+                                <td>
+                                    @if (Model[i].NotaActual.HasValue)
+                                    {
+                                        <span class="nota-cell @(Model[i].NotaActual >= 5.1m ? "nota-aprobado" : "nota-reprobado")">
+                                            @Model[i].NotaActual.Value.ToString("F1")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="nota-pendiente">Sin nota</span>
+                                    }
+                                </td>
+                                <td>
+                                    <input type="number" name="notas[@i].NotaNueva" min="0" max="10" step="0.1"
+                                           value="@Model[i].NotaActual"
+                                           style="width:90px;text-align:center" placeholder="0.0" />
+                                </td>
+                                <td>
+                                    @if (Model[i].NotaActual.HasValue)
+                                    {
+                                        <input type="text" name="notas[@i].Justificacion" placeholder="Motivo de modificación..." style="width:250px" />
+                                    }
+                                    else
+                                    {
+                                        <span style="color:var(--gray-400);font-size:13px">— (primer registro)</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="btn-group" style="margin-top:20px">
+                <button type="submit" class="btn btn-primary">💾 Guardar calificaciones</button>
+                <a href="/Calificaciones" class="btn btn-outline">Cancelar</a>
+            </div>
+        </div>
+    </form>
+}
